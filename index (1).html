@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ccqv Website | Texture Packs und Mods</title>
+<meta name="claude:search" content="A dark Minecraft creator website for Ccqv texture packs and PvP mods. Visitors browse, search and filter releases, open detail pages and find Discord links. Pixel block logo, glass panels, gray and white colors.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eaec;--panel:rgba(255,255,255,.68);--line:rgba(0,0,0,.13);--text:#17181a;--mut:#55585e;--acc:#5c6068;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#141517;--panel:rgba(50,52,56,.6);--line:rgba(255,255,255,.12);--text:#f4f5f6;--mut:#a9acb2;--acc:#d5d7db;--on:#141517;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Manrope,system-ui,sans-serif;min-height:100vh}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+h1,h2,h3,.brand{font-family:Unbounded,system-ui,sans-serif;line-height:1.15}
+h2{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:800;margin:0 0 20px}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px max(16px,calc((100% - 1120px)/2));background:var(--panel);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;margin-right:auto}
+nav a.l{padding:6px 11px;border-radius:8px;color:var(--mut);position:relative;font-weight:600;font-size:.92rem}
+nav a.l::after{content:"";position:absolute;left:11px;right:11px;bottom:1px;height:3px;background:var(--acc);box-shadow:0 0 12px var(--acc);transform:scaleX(0);transition:.25s}
+nav a.l:hover,nav a.on{color:var(--text)}nav a.l:hover::after,nav a.on::after{transform:scaleX(1)}
+main{max-width:1120px;margin:auto;padding:48px 16px 80px;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.hero{min-height:68vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.logo{display:flex;gap:calc(var(--p)*1.2);--p:clamp(10px,3.4vw,30px);margin-bottom:34px;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--acc) 55%,transparent))}
+.logo div{display:grid;grid-template-columns:repeat(4,var(--p));grid-template-rows:repeat(7,var(--p))}
+.logo i.f{background:var(--acc);box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.35);animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-90px) scale(.4)}}
+.hero h1{font-size:clamp(1.6rem,4.6vw,3rem);max-width:20ch}
+.hero p,.sub{color:var(--mut);max-width:60ch;margin:14px 0 26px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;font:800 .95rem Manrope,sans-serif;padding:13px 24px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;backdrop-filter:blur(10px);transition:.2s}
+.btn:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 8px 30px color-mix(in srgb,var(--acc) 40%,transparent)}
+.btn.p{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
+.card,.glass{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px)}
+.card{overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 18px 50px color-mix(in srgb,var(--acc) 25%,transparent)}
+.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated;transition:.5s}
+.card:hover .thumb{transform:scale(1.07)}.clip{overflow:hidden;display:block}
+.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{color:var(--mut);flex:1}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:2px 9px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:10px 0}
+.price{font:800 2rem Unbounded,sans-serif}
+input,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-width:0}
+input{flex:1 1 220px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.glass{padding:24px}
+.gap{margin-top:56px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:20px 0}
+.shots img{border-radius:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:20px 0}dt{color:var(--mut)}
+ul{padding-left:20px}
+#toast{position:fixed;left:50%;bottom:0;margin-bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,200%);visibility:hidden;background:var(--acc);color:var(--on);padding:12px 20px;border-radius:10px;font-weight:800;transition:.3s;z-index:30;width:max-content;max-width:90%}
+#toast.s{transform:translate(-50%,0);visibility:visible}
+#load{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-content:center;animation:out .4s .8s forwards}
+#load b{width:44px;height:44px;background:var(--acc);box-shadow:0 0 40px var(--acc);animation:spin .8s infinite}
+@keyframes spin{50%{transform:rotate(90deg) scale(.6)}to{transform:rotate(180deg)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+footer{text-align:center;color:var(--mut);padding:30px 16px;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="load"><b></b></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav>
+<a class="brand" href="#home">Ccqv</a>
+<a class="l" href="#home">Home</a><a class="l" href="#packs">Texture Packs</a><a class="l" href="#mods">Mods</a><a class="l" href="#shop">Shop</a><a class="l" href="#discord">Discord</a><a class="l" href="#about">About Me</a>
+<button class="btn" id="theme" style="padding:5px 10px;font-size:.8rem">Hell/Dunkel</button>
+</nav>
+<main id="app"></main>
+<footer>Ccqv. Kein offizielles Minecraft-Produkt, nicht mit Mojang oder Microsoft verbunden.</footer>
+<div id="toast" role="status"></div>
+<script>
+// ===== DEINE LINKS =====
+const LINKS={invite:"https://discord.gg/cgBA8dhvRz",announcements:"",downloads:"",support:"",showcase:"",suggestions:""};
+// ===== DEINE INHALTE (Daten und Versionen sind Beispiele) =====
+// dl: Download-Link, count: Downloadzahl (z. B. von Modrinth), shots: Screenshot-Pfade
+const ITEMS=[
+{id:"pack-default",type:"pack",name:"Ccqv Default Pack",text:"Der vertraute Default-Look mit Cobweb-Outline, Side Shield und schönerem Armor-Glint.",mc:"1.21.11",res:"16x",cat:"PvP",date:"2026-12-20",hue:255,dl:"",count:null,shots:[],log:["Erste Veröffentlichung"]},
+{id:"pack-christmas",type:"pack",name:"Ccqv Christmas Pack",text:"Winter-PvP-Pack mit Cobweb-Outlines, Side Shield und lavendelfarbenem Armor-Glint.",mc:"1.21.11",res:"16x",cat:"Weihnachten",date:"2026-12-24",hue:190,dl:"",count:null,shots:[],log:["Lavendel XP-Bar und Totem-Augen"]},
+{id:"mod-pvptweaks",type:"mod",name:"Ccqv PvpTweaks",text:"PvP-Mod in Arbeit: Crosshair, CPS-Anzeige, Hitboxen, Drop-Sperre, größere Loot-Items und No-Fog.",mc:"1.21.11",loader:"Fabric",ver:"0.1.0",cat:"PvP",date:"2026-12-25",hue:280,dl:"",count:null,shots:[],log:["In Entwicklung"]}
+];
+const NEWS=[["Website ist online","Hier erscheinen neue Packs, Mods und Ankündigungen."],["PvpTweaks in Arbeit","Updates zur Mod kommen zuerst auf den Discord."]];
+const $=s=>document.querySelector(s),app=$("#app");
+const day=d=>new Date(d).toLocaleDateString("de-DE");
+function art(hue,seed){const c=document.createElement("canvas");c.width=64;c.height=36;const x=c.getContext("2d");
+x.fillStyle=`hsl(${hue} 0% 82%)`;x.fillRect(0,0,64,36);
+for(let i=0;i<64;i+=4){const h=8+Math.round(Math.abs(Math.sin(i*.13+seed))*3)*4;for(let y=36-h;y<36;y+=4){x.fillStyle=`hsl(${hue} 0% ${y==36-h?35:52+((i+y+seed)%3)*6}%)`;x.fillRect(i,y,4,4)}}
+x.strokeStyle=`hsl(${hue} 0% 15%)`;x.lineWidth=.7;const cx=20+seed*9%24;x.strokeRect(cx,6,14,14);x.beginPath();x.moveTo(cx,6);x.lineTo(cx+14,20);x.moveTo(cx+14,6);x.lineTo(cx,20);x.stroke();return c.toDataURL()}
+const go=(k,label,cls="")=>`<button class="btn ${cls}" data-link="${k}">${label}</button>`;
+const card=i=>`<article class="card"><a class="clip" href="#${i.id}"><img class="thumb" src="${art(i.hue,i.name.length)}" alt="Vorschau ${i.name}"></a><div class="body"><h3><a href="#${i.id}">${i.name}</a></h3><p>${i.text}</p><div class="row"><span class="tag">MC ${i.mc}</span><span class="tag">${i.res||i.loader}</span>${i.ver?`<span class="tag">v${i.ver}</span>`:""}<span class="tag">${day(i.date)}</span></div><div class="row">${go(i.id,"Download","p")}<a class="btn" href="#${i.id}">Details</a></div><details><summary>Changelog</summary><ul>${i.log.map(l=>`<li>${l}</li>`).join("")}</ul></details></div></article>`;
+const newest=a=>[...a].sort((a,b)=>b.date.localeCompare(a.date));
+function logo(){const L={C:".###|#...|#...|#...|.###|....|....",c:"....|....|.###|#...|.###|....|....",q:"....|....|.###|#..#|.###|...#|...#",v:"....|....|#..#|#..#|.##.|....|...."};let n=0;return `<div class="logo" role="img" aria-label="Ccqv">${[..."Ccqv"].map(l=>`<div>${[...L[l].replace(/\|/g,"")].map(p=>p=="#"?`<i class="f" style="animation-delay:${.8+(n++%17)*.05}s"></i>`:"<i></i>").join("")}</div>`).join("")}</div>`}
+function list(type){app.innerHTML=`<h2>${type=="pack"?"Texture Packs":"Mods"}</h2><div class="tools"><input id="q" type="search" placeholder="Suchen" aria-label="Suchen"><select id="v" aria-label="Minecraft-Version"></select><select id="c" aria-label="Kategorie"></select><select id="s" aria-label="Sortierung"><option value="new">Neueste zuerst</option><option value="old">Älteste zuerst</option></select></div><div class="grid" id="g"></div>`;
+const all=ITEMS.filter(i=>i.type==type),opt=(k,t)=>`<option value="">${t}</option>`+[...new Set(all.map(i=>i[k]))].map(v=>`<option>${v}</option>`).join("");
+$("#v").innerHTML=opt("mc","Alle Versionen");$("#c").innerHTML=opt("cat","Alle Kategorien");
+const draw=()=>{let r=newest(all).filter(i=>(i.name+i.text).toLowerCase().includes($("#q").value.toLowerCase())&&(!$("#v").value||i.mc==$("#v").value)&&(!$("#c").value||i.cat==$("#c").value));if($("#s").value=="old")r.reverse();$("#g").innerHTML=r.map(card).join("")||"<p>Nichts gefunden. Ändere Suche oder Filter.</p>"};
+["q","v","c","s"].forEach(k=>$("#"+k).oninput=draw);draw()}
+function detail(i){const shots=i.shots.length?i.shots:[1,2,3].map(n=>art(i.hue,n*7));
+app.innerHTML=`<p><a href="#${i.type}s">Zurück zur Übersicht</a></p><h2 style="margin-top:20px">${i.name}</h2><p class="sub">${i.text}</p><div class="row">${go(i.id,"Download","p")}</div><div class="shots">${shots.map((s,n)=>`<img class="thumb" src="${s}" alt="${i.shots.length?"Screenshot":"Platzhalter für Screenshot"} ${n+1}">`).join("")}</div>${i.shots.length?"":'<p class="sub">Platzhalterbilder. Deine Screenshots folgen.</p>'}<div class="glass"><dl><dt>Minecraft</dt><dd>${i.mc}</dd>${i.res?`<dt>Auflösung</dt><dd>${i.res}</dd>`:`<dt>Mod-Loader</dt><dd>${i.loader}</dd><dt>Version</dt><dd>${i.ver}</dd>`}<dt>Kategorie</dt><dd>${i.cat}</dd><dt>Veröffentlicht</dt><dd>${day(i.date)}</dd>${i.count!=null?`<dt>Downloads</dt><dd>${i.count.toLocaleString("de-DE")}</dd>`:""}</dl><h3>Changelog</h3><ul>${i.log.map(l=>`<li>${l}</li>`).join("")}</ul></div>`}
+const channels=[["announcements","Ankündigungen","Neue Releases zuerst sehen."],["downloads","Downloads","Alle Packs und Mods an einem Ort."],["support","Support","Hilfe bei Installation und Bugs."],["showcase","Showcase","Zeig deine Clips und Screenshots."],["suggestions","Vorschläge","Wünsch dir Features und Packs."]];
+function route(){const h=location.hash.slice(1)||"home",item=ITEMS.find(i=>i.id==h);
+if(h=="home")app.innerHTML=`<section class="hero">${logo()}<h1>Willkommen bei Ccqv. Dein Loadout, neu gebaut.</h1><p>Texture Packs und Mods für Minecraft PvP: klare Sicht, saubere Outlines und Tools, die im Kampf helfen.</p><div class="row"><a class="btn p" href="#packs">Explore Packs</a>${go("invite","Join Discord")}</div></section><h2>Neueste Releases</h2><div class="grid">${newest(ITEMS).slice(0,3).map(card).join("")}</div>`;
+else if(h=="packs")list("pack");else if(h=="mods")list("mod");else if(item)detail(item);
+else if(h=="discord")app.innerHTML=`<h2>Komm auf den Server</h2><p class="sub">Erfahre als Erstes von Updates, hol dir Hilfe und bestimme mit, was als Nächstes gebaut wird.</p>${go("invite","Join my Discord","p")}<h2 class="gap">Channels</h2><div class="grid">${channels.map(c=>`<div class="card"><div class="body"><h3>${c[1]}</h3><p>${c[2]}</p>${go(c[0],"Channel öffnen")}</div></div>`).join("")}</div><h2 class="gap">Community-Updates</h2>${NEWS.map(n=>`<div class="glass" style="margin-bottom:12px"><h3>${n[0]}</h3><p>${n[1]}</p></div>`).join("")}`;
+else if(h=="shop")app.innerHTML=`<h2>Preise</h2><p class="sub">Bezahlt wird mit Ingame-Geld auf HugoSMP.</p><div class="grid">${[["Custom Pack","10M","Dein eigenes Texture Pack mit deinem Namen, deinen Farben und deinem Stil."],["Pack-Anpassung","Auf Anfrage","Side Shield, Outlines, Glint oder einzelne Items ändern."],["Sonderwunsch","Auf Anfrage","Du hast eine andere Idee? Schreib sie ins Ticket."]].map(p=>`<div class="card"><div class="body"><h3>${p[0]}</h3><div class="price">${p[1]}</div><p>${p[2]}</p></div></div>`).join("")}</div><h2 class="gap">Ticket erstellen</h2><div class="glass"><div class="tools"><input id="tn" placeholder="Dein Minecraft-Name" aria-label="Minecraft-Name"><input id="td" placeholder="Dein Discord-Name" aria-label="Discord-Name"><select id="tk" aria-label="Anliegen"><option>Custom Pack (10M)</option><option>Pack-Anpassung</option><option>Sonderwunsch</option><option>Support</option></select></div><textarea id="tm" rows="5" placeholder="Beschreibe, was du willst" aria-label="Nachricht"></textarea><button class="btn p" id="mk">Ticket erstellen</button><div id="tr" hidden><p class="gap">Fast fertig: Kopiere den Text und füge ihn auf meinem Discord in ein Ticket ein. Er wird nicht automatisch gesendet.</p><textarea id="to" rows="6" readonly aria-label="Dein Ticket"></textarea><div class="row"><button class="btn" id="cp">Ticket kopieren</button>${go("invite","Discord öffnen","p")}</div></div></div>`;
+else if(h=="about")app.innerHTML=`<h2>About Me</h2><div class="glass"><p>Yo, ich bin Ccqv. Standard-Look ist mir zu langweilig, also baue ich mir meinen eigenen.</p><p class="sub">Texture Packs mit cleanen Cobweb-Outlines und Side Shield, die PvP-Mod Ccqv PvpTweaks, eine eigene Mace Practice Map und PvP-Edits: Wenn es um Minecraft-Kämpfe geht, bastle ich dran.</p><p class="sub">Mein Anspruch ist einfach. Es muss clean aussehen, im Fight sofort lesbar sein und sich nach dir anfühlen. Du willst so ein Pack mit deinem Namen drauf? Dann hol dir ein Ticket.</p><a class="btn p" href="#shop">Zum Shop</a></div>`;
+else app.innerHTML=`<section class="hero"><h2 style="font-size:clamp(5rem,22vw,12rem);color:var(--acc)">404</h2><h1>Du bist aus der Welt gefallen.</h1><p>Diese Seite gibt es nicht.</p><a class="btn p" href="#home">Zurück zum Spawn</a></section>`;
+document.querySelectorAll("nav a.l").forEach(a=>a.classList.toggle("on",a.hash=="#"+(item?item.type+"s":h)));
+app.style.animation="none";app.offsetWidth;app.style.animation="";scrollTo({top:0,behavior:"instant"})}
+let timer;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("s");clearTimeout(timer);timer=setTimeout(()=>e.classList.remove("s"),2500)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-link]");if(!b)return;const k=b.dataset.link,i=ITEMS.find(x=>x.id==k),url=i?i.dl:LINKS[k];url?window.open(url,"_blank","noopener"):toast(i?"Download folgt bald.":"Hier kommt noch dein Discord-Link rein.")});
+document.addEventListener("click",e=>{if(e.target.id=="mk"){const n=$("#tn").value.trim(),d=$("#td").value.trim(),m=$("#tm").value.trim();if(!n||!d||!m)return toast("Bitte fülle alle Felder aus.");$("#to").value=`Ticket: ${$("#tk").value}\nMinecraft: ${n}\nDiscord: ${d}\nNachricht: ${m}`;$("#tr").hidden=false}if(e.target.id=="cp"){const t=$("#to");t.select();const fail=()=>toast("Markiert. Bitte selbst kopieren.");navigator.clipboard?navigator.clipboard.writeText(t.value).then(()=>toast("Ticket kopiert."),fail):fail()}});
+$("#theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme=="dark"?"":"dark"};
+// Hintergrund: Sterne und Blöcke
+const cv=$("#sky"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const dots=Array.from({length:60},()=>[Math.random(),Math.random(),2+Math.random()*5,.2+Math.random()]);
+function sky(t){const w=cv.width=innerWidth,h=cv.height=innerHeight,col=getComputedStyle(document.documentElement).getPropertyValue("--acc");
+cx.fillStyle=col;dots.forEach(([x,y,s,v])=>{cx.globalAlpha=.15+v*.25;cx.fillRect(x*w,((y*h-t*v*.008)%h+h)%h,s,s)});
+[[.16,.13,0],[.09,.3,4]].forEach(([amp,a,o])=>{cx.globalAlpha=a*.6;for(let i=0;i<w;i+=32){const b=Math.round((Math.sin(i*.008+o)+Math.sin(i*.021+o*2)+2)*h*amp/64)*32+32;cx.fillRect(i,h-b,31,b)}});
+if(!still)requestAnimationFrame(sky)}
+sky(0);onhashchange=route;route();
+</script>
+</body>
+</html>
